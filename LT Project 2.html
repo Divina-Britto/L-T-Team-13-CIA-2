@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Anna — Photographer</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+/* -------------------- Basic Reset -------------------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html,body { height: 100%; }
+body {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color: #111;
+  background: #faf9f7;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height: 1.5;
+}
+
+/* -------------------- Layout container -------------------- */
+.container {
+  width: 94%;
+  max-width: 1100px;
+  margin: 2.2rem auto;
+}
+
+/* -------------------- Header -------------------- */
+.header {
+  display:flex;
+  align-items:center;
+  gap:1rem;
+  justify-content:space-between;
+  padding:1.25rem 1.5rem;
+  background: linear-gradient(180deg, rgba(0,0,0,0.02), transparent);
+  border-radius: 10px;
+  margin-bottom:1.5rem;
+}
+.brand {
+  display:flex;
+  gap:1rem;
+  align-items:center;
+}
+.logo {
+  width:72px;
+  height:72px;
+  border-radius:8px;
+  background: url('https://images.unsplash.com/photo-1519681393784-d120267933ba?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60') center/cover;
+  box-shadow: 0 6px 18px rgba(17,17,17,0.06);
+}
+.name {
+  font-family: "Playfair Display", serif;
+  font-size:1.5rem;
+  color:#0b2545;
+}
+.role { color:#3b556f; font-weight:600; font-size:0.95rem; }
+.contact {
+  text-align:right;
+  font-size:0.95rem;
+  color:#3b556f;
+}
+.contact a { color:#0b2545; text-decoration:none; font-weight:600; margin-left:0.6rem; }
+
+/* -------------------- Split sections / subtle backgrounds -------------------- */
+.section {
+  padding:1.6rem;
+  margin-bottom:1.3rem;
+  border-radius:10px;
+  background: white;
+  box-shadow: 0 8px 30px rgba(13,24,40,0.04);
+}
+
+/* About + Skills row */
+.row {
+1```````````````````  display:grid;
+  grid-template-columns: 1fr 380px;
+  gap:1.25rem;
+}
+@media (max-width:980px){ .row { grid-template-columns: 1fr; } }
+
+/* -------------------- About -------------------- */
+.about p { color:#475569; margin-top:0.6rem; font-size:0.98rem; }
+.bio-meta { display:flex; gap:1rem; margin-top:1rem; color:#64748b; font-size:0.92rem; }
+
+/* -------------------- Skills (progress bars) -------------------- */
+.skills h3 { margin-bottom:0.6rem; color:#0b2545; font-family:"Playfair Display",serif; }
+.skill {
+  margin-bottom:0.8rem;
+}
+.skill .label { display:flex; justify-content:space-between; font-size:0.9rem; color:#334155; margin-bottom:0.4rem; }
+.progress {
+  height:12px;
+  background:#eef2f7;
+  border-radius:999px;
+  overflow:hidden;
+}
+.progress > i {
+  display:block;
+  height:100%;
+  background:linear-gradient(90deg,#0b84ff,#00c2a8);
+  border-radius:999px;
+  width:0%;
+  transition: width 0.8s ease;
+}
+/* initial widths (can be changed) */
+.p-90{ width:90% } .p-80{ width:80% } .p-70{ width:70% } .p-60{ width:60% }
+
+/* -------------------- Experience timeline -------------------- */
+.timeline {
+  position: relative;
+  padding-left: 1.25rem;
+  margin-top:0.6rem;
+}
+.timeline::before {
+  content: "";
+  position:absolute;
+  left:6px;
+  top:0;
+  bottom:0;
+  width:2px;
+  background:linear-gradient(180deg,#dbeafe,#c7f9f2);
+  border-radius:2px;
+}
+.experience-item {
+  position:relative;
+  padding:0.6rem 0 1rem 1rem;
+}
+.experience-item + .experience-item { margin-top:0.6rem; }
+.dot {
+  position:absolute;
+  left:-7px;
+  top:8px;
+  width:14px; height:14px;
+  border-radius:50%;
+  background:#0b84ff;
+  border:3px solid white;
+  box-shadow:0 3px 8px rgba(11,132,255,0.15);
+}
+.exp-year { font-weight:600; color:#0b2545; font-size:0.95rem; }
+.exp-role { color:#475569; font-size:0.95rem; margin-top:0.25rem }
+
+/* -------------------- Education (list) -------------------- */
+.edu-list { margin-top:0.6rem; display:flex; flex-direction:column; gap:0.6rem; color:#475569; }
+.edu-item { background:#f8fafc; padding:0.6rem; border-radius:8px; }
+
+/* -------------------- Gallery (responsive grid) -------------------- */
+.gallery {
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:10px;
+}
+@media (max-width:980px){ .gallery{ grid-template-columns: repeat(2,1fr);} }
+@media (max-width:520px){ .gallery{ grid-template-columns: 1fr; } }
+
+.photo {
+  position:relative;
+  overflow:hidden;
+  border-radius:8px;
+  cursor:zoom-in;
+}
+.photo img {
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  display:block;
+  transition: transform .6s ease;
+}
+.photo:hover img { transform: scale(1.06); }
+
+/* caption overlay */
+.photo .caption {
+  position:absolute;
+  left:0; right:0; bottom:0;
+  background:linear-gradient(180deg,transparent, rgba(2,6,23,0.6));
+  color:white; padding:0.6rem 0.8rem; font-size:0.95rem;
+  opacity:0; transform:translateY(8px);
+  transition: all .25s ease;
+}
+.photo:hover .caption { opacity:1; transform:translateY(0); }
+
+/* -------------------- CSS-Only Lightbox (using :target) -------------------- */
+/* thumbnails link to fragment #img-1 etc. */
+.lightbox {
+  position:fixed;
+  inset:0;
+  background: rgba(2,6,23,0.85);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:2rem;
+  opacity:0;
+  pointer-events:none;
+  transition: opacity .25s ease;
+  z-index:999;
+}
+.lightbox:target {
+  opacity:1;
+  pointer-events:auto;
+}
+.lightbox .inner {
+  max-width:1100px;
+  width:100%;
+  border-radius:8px;
+  overflow:hidden;
+  background:white;
+  box-shadow:0 30px 80px rgba(2,6,23,0.5);
+  display:flex;
+  gap:1rem;
+  align-items:center;
+}
+.lightbox img {
+  width:100%;
+  height:70vh;
+  object-fit:contain;
+  background:#000;
+  display:block;
+}
+.lightbox .meta {
+  padding:1rem;
+  width:340px;
+  color:#0b2545;
+}
+.close-btn {
+  position: absolute;
+  top:28px; right:28px;
+  color:white; font-size:1.1rem; text-decoration:none;
+  padding:6px 10px; border-radius:6px; background:rgba(0,0,0,0.3);
+}
+
+/* -------------------- Footer -------------------- */
+.footer {
+  text-align:center;
+  font-size:0.95rem;
+  color:#475569;
+  margin: 1.6rem 0 3rem;
+}
+
+/* -------------------- Small util tweaks -------------------- */
+.section-title {
+  font-family: "Playfair Display", serif;
+  color:#0b2545;
+  margin-bottom:0.8rem;
+  font-size:1.25rem;
+}
+
+/* -------------------- Media queries small screens -------------------- */
+@media (max-width:700px){
+  .header { flex-direction:column; gap:0.75rem; text-align:center; }
+  .contact{ text-align:center; }
+  .container{ width:94%; padding:0 8px; }
+  .header .logo { width:64px; height:64px; }
+  .lightbox img { height:60vh; }
+}
+</style>
+</head>
+<body>
+
+  <main class="container">
+
+    <!-- Header -->
+    <header class="header section" role="banner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <div class="name">Anna</div>
+          <div class="role">Commercial & Editorial Photographer</div>
+        </div>
+      </div>
+
+      <div class="contact">
+        <div> annajohnr@gmail.com<span style="color:#94a3b8"> • </span>+1 (555) 123-4567</div>
+        <div style="font-size:0.85rem; color:#64748b; margin-top:6px;">Brooklyn, NY • Available for travel</div>
+      </div>
+    </header>
+
+    <!-- About + Skills -->
+    <section class="section">
+      <div class="row">
+        <div>
+          <div class="section-title">About</div>
+          <div class="about">
+            <p>I'm a photographer specializing in commercial and editorial work with a focus on lighting and composition. I blend timeless portrait techniques with contemporary storytelling to create images that help brands connect with audiences.</p>
+            <div class="bio-meta">
+              <div>Available for shoots • Studio & location work</div>
+            </div>
+          </div>
+
+          <!-- Experience -->
+          <div style="margin-top:1rem;">
+            <div class="section-title">Experience</div>
+            <div class="timeline">
+              <div class="experience-item">
+                <span class="dot" aria-hidden="true"></span>
+                <div class="exp-year">2020 — Present</div>
+                <div class="exp-role">Freelance Photographer — Brands & Editorial</div>
+                <div style="color:#64748b; font-size:0.92rem; margin-top:6px;">Campaigns, product shots, editorials for lifestyle and tech clients.</div>
+              </div>
+
+              <div class="experience-item">
+                <span class="dot" aria-hidden="true"></span>
+                <div class="exp-year">2017 — 2020</div>
+                <div class="exp-role">Staff Photographer — <em>Modern Living Magazine</em></div>
+                <div style="color:#64748b; font-size:0.92rem; margin-top:6px;">Assigned shoots, art direction collaboration, quick turnaround editorial pieces.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Education -->
+          <div style="margin-top:1rem;">
+            <div class="section-title">Education</div>
+            <div class="edu-list">
+              <div class="edu-item"><strong>BFA — Photography</strong> • School of Visual Arts, NYC (2017)</div>
+              <div class="edu-item"><strong>Certificate — Commercial Lighting</strong> • NY Photo Lab (2018)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right column: Skills & Quick Info -->
+        <aside class="section" style="height:max-content;">
+          <div class="section-title">Skills</div>
+          <div class="skills">
+            <div class="skill">
+              <div class="label"><span>Lighting</span><span>90%</span></div>
+              <div class="progress"><i class="p-90"></i></div>
+            </div>
+
+            <div class="skill">
+              <div class="label"><span>Composition</span><span>80%</span></div>
+              <div class="progress"><i class="p-80"></i></div>
+            </div>
+
+            <div class="skill">
+              <div class="label"><span>Studio Retouch</span><span>70%</span></div>
+              <div class="progress"><i class="p-70"></i></div>
+            </div>
+
+            <div class="skill">
+              <div class="label"><span>Client Direction</span><span>60%</span></div>
+              <div class="progress"><i class="p-60"></i></div>
+            </div>
+
+            <div style="margin-top:1rem;">
+              <div style="font-size:0.9rem; color:#64748b;">Software</div>
+              <ul style="margin-top:0.6rem; color:#334155; list-style:none; display:flex; flex-direction:column; gap:0.4rem; font-size:0.95rem;">
+                <li>• Adobe Photoshop</li>
+                <li>• Capture One</li>
+                <li>• Adobe Lightroom</li>
+              </ul>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="section">
+      <div class="section-title">Selected Work</div>
+      <p style="color:#64748b; margin-top:0.5rem;">A curated selection of commercial and editorial shoots. Click an image to view larger.</p>
+
+      <div class="gallery" style="margin-top:1rem;">
+        <!-- Each thumbnail links to a fragment identifier that activates the lightbox -->
+        <a href="#img-1" class="photo" aria-label="Open image 1">
+          <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" alt="Editorial portrait 1">
+          <div class="caption">Editorial — Portrait</div>
+        </a>
+
+        <a href="#img-2" class="photo" aria-label="Open image 2">
+          <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" alt="Product shot">
+          <div class="caption">Product — Lifestyle</div>
+        </a>
+
+        <a href="#img-3" class="photo" aria-label="Open image 3">
+          <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" alt="Interior shoot">
+          <div class="caption">Interior — Hotel</div>
+        </a>
+
+        <a href="#img-4" class="photo" aria-label="Open image 4">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" alt="Food photography">
+          <div class="caption">Food — Editorial</div>
+        </a>
+
+        <a href="#img-5" class="photo" aria-label="Open image 5">
+          <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" alt="Fashion portrait">
+          <div class="caption">Fashion — Portrait</div>
+        </a>
+
+        <a href="#img-6" class="photo" aria-label="Open image 6">
+          <img src="https://images.unsplash.com/photo-1549880338-65ddcdfd017b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" alt="Studio product">
+          <div class="caption">Product — Studio</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Lightbox targets (CSS only) -->
+    <div id="img-1" class="lightbox" aria-hidden="false">
+      <a href="#" class="close-btn" aria-label="Close">✕</a>
+      <div class="inner">
+        <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80" alt="Editorial portrait large">
+        <div class="meta">
+          <h3 style="margin-bottom:0.5rem;">Editorial — Portrait</h3>
+          <p style="color:#475569; font-size:0.95rem;">Director: Emma Stone • Location: Brooklyn Studio • 2024</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="img-2" class="lightbox"><a href="#" class="close-btn">✕</a>
+      <div class="inner">
+        <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80" alt="Product shot large">
+        <div class="meta">
+          <h3>Product — Lifestyle</h3>
+          <p style="color:#475569; font-size:0.95rem;">Client: Nova Wear • Campaign: Spring 2024</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="img-3" class="lightbox"><a href="#" class="close-btn">✕</a>
+      <div class="inner">
+        <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80" alt="Interior large">
+        <div class="meta">
+          <h3>Interior — Hotel</h3>
+          <p style="color:#475569; font-size:0.95rem;">Hotel Lumen • 2023 Renovation • Lighting studies</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="img-4" class="lightbox"><a href="#" class="close-btn">✕</a>
+      <div class="inner">
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80" alt="Food large">
+        <div class="meta">
+          <h3>Food — Editorial</h3>
+          <p style="color:#475569; font-size:0.95rem;">Sourced produce, natural lighting, minimal props.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="img-5" class="lightbox"><a href="#" class="close-btn">✕</a>
+      <div class="inner">
+        <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80" alt="Fashion large">
+        <div class="meta">
+          <h3>Fashion — Portrait</h3>
+          <p style="color:#475569; font-size:0.95rem;">Editorial series for modern menswear.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="img-6" class="lightbox"><a href="#" class="close-btn">✕</a>
+      <div class="inner">
+        <img src="https://images.unsplash.com/photo-1549880338-65ddcdfd017b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80" alt="Studio large">
+        <div class="meta">
+          <h3>Product — Studio</h3>
+          <p style="color:#475569; font-size:0.95rem;">White seamless studio product captures.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div style="max-width:800px;margin:0 auto;">
+        <div style="font-weight:600;color:#0b2545;">Let’s work together</div>
+        <div style="margin-top:0.5rem;color:#64748b;">Email <a href="mailto:annajohnr@gmail.com">annajohnr@gmail.com</a> &nbsp; • &nbsp; Instagram: <a href="#" style="color:#0b84ff;">@annajohnr.photos</a></div>
+        <div style="margin-top:0.9rem;font-size:0.9rem;color:#94a3b8;">© 2025 Anna</div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- no JS - pure HTML/CSS -->
+</body>
+</html>
